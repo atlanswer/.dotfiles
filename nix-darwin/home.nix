@@ -172,7 +172,7 @@ in
       };
     };
     ghostty = {
-      enable = true;
+      enable = false;
       package = pkgs.ghostty-bin;
       enableZshIntegration = true;
     };
@@ -220,24 +220,8 @@ in
       enable = false;
     };
     opencode = {
-      enable = true;
+      enable = false;
       package = null;
-      settings = {
-        autoupdate = "notify";
-        share = "disabled";
-        snapshot = false;
-        # lsp = false;
-        # permissions = [ ];
-        # instructions = [ ];
-      };
-      tui = {
-        scroll_acceleration.enabled = true;
-        diff_style = "auto";
-      };
-      # agents = { };
-      # commands = { };
-      # skills = { };
-      # tools = { };
     };
     pi-coding-agent = {
       enable = false;

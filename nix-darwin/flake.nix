@@ -134,7 +134,7 @@
               ### Hardware
               "segger-jlink"
               ### Modeling
-              "autodesk-fusion"
+              # "autodesk-fusion" # Using official installer
               "kicad"
               "freecad"
               "bambu-studio"

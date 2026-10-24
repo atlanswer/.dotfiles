@@ -13,6 +13,9 @@ let
     fi
     # Initialize modules.
     source ''${ZIM_HOME}/init.zsh
+    zimfw() {
+      source ${pkgs.zimfw}/zimfw.zsh "$@"
+    }
   '';
   homebrew = lib.mkOrder 600 ''
     if [[ -x /opt/homebrew/bin/brew ]]; then
