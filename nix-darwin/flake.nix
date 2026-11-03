@@ -138,6 +138,16 @@
               "kicad"
               "freecad"
               "bambu-studio"
+              ### Fonts
+              "font-fira-code-nerd-font"
+              "font-noto-sans-cjk"
+              "font-noto-serif-cjk"
+              "font-noto-emoji"
+              "font-noto-color-emoji"
+              "font-geist"
+              "font-geist-mono"
+              "font-geist-pixel"
+              "font-geist-serif"
             ];
             masApps = {
               "Xcode" = 497799835;
@@ -209,11 +219,11 @@
           networking.computerName = "Bad Apple";
           time.timeZone = "Asia/Shanghai";
           fonts.packages = with pkgs; [
-            nerd-fonts.fira-code
-            geist-font
-            noto-fonts
-            noto-fonts-cjk-sans
-            noto-fonts-cjk-serif
+            # nerd-fonts.fira-code
+            # geist-font
+            # noto-fonts
+            # noto-fonts-cjk-sans
+            # noto-fonts-cjk-serif
           ];
           nixpkgs.hostPlatform = hostPlatform;
           nixpkgs.config = {
