@@ -58,7 +58,6 @@ in
     zimfw
     mbake
     postgresql
-    skopeo
     ### Cli
     nixos-rebuild-ng
     scc
@@ -80,11 +79,8 @@ in
     gnumake
     stow
     rar
-    p7zip
     ### Proxy
     # mihomo
-    hysteria
-    xray
     mieru
   ];
 
@@ -246,7 +242,7 @@ in
         user.name = "atlanswer";
         user.email = "i@atlanswer.com";
         working-copy.eol-conversion = "input";
-        git.sign-on-push = true;
+        revsets.git-sign-on-push = "~signed() & mine()";
         signing.backend = "ssh";
         signing.key = "~/.ssh/id_ed25519.pub";
       };

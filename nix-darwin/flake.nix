@@ -99,12 +99,18 @@
               ### Cli
               "mpv"
               "iproute2mac"
+              "unar"
+              "p7zip"
+              "skopeo"
+              "f3"
               ### Proxy
               {
                 name = "mihomo";
                 postinstall = "ln -sfn /Users/atlanswer/.config/mihomo/config.yaml /opt/homebrew/etc/mihomo/config.yaml";
                 restart_service = "changed";
               }
+              "hysteria"
+              "xray"
             ];
             greedyCasks = true;
             casks = [
@@ -120,6 +126,7 @@
               "t3-code"
               "codex"
               "chatgpt"
+              "claude-code"
               "tidal"
               ### Toolchains
               "gcc-arm-embedded"
@@ -156,6 +163,7 @@
               "Pages: Create Documents" = 361309726;
               "Numbers: Make Spreadsheets" = 361304891;
               "Keynote: Design Presentations" = 361285480;
+              "DaVinci Resolve" = 571213070;
             };
             global = {
               autoUpdate = true;
