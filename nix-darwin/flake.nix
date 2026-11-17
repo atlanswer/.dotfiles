@@ -115,6 +115,7 @@
             greedyCasks = true;
             casks = [
               "zed"
+              "zed-delta"
               "tailscale-app"
               "zen"
               "helium-browser"
