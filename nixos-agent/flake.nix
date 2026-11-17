@@ -59,11 +59,15 @@
               nix.optimise.automatic = true;
               nix.gc.automatic = true;
               # System settings
-              security.sudo.wheelNeedsPassword = false;
+              security.sudo.wheelNeedsPassword = true;
               networking = {
                 dhcpcd.enable = false;
                 useDHCP = false;
                 useHostResolvConf = false;
+                proxy = {
+                  default = "http://host.orb.internal:1080";
+                  noProxy = "127.0.0.1,localhost,.orb.local,.orb.internal";
+                };
               };
               systemd.network = {
                 enable = true;
@@ -80,18 +84,20 @@
                   };
                 };
               };
-              time.timeZone = "Asia/Shanghai";
+              systemd.suppressedSystemUnits = [ "sys-kernel-debug.mount" ];
+              time.timeZone = "Etc/GMT-8";
               system.stateVersion = "26.05";
             })
 
-            # home-manager.nixosModules.home-manager
-            # {
-            #   home-manager = {
-            #     useGlobalPkgs = true;
-            #     useUserPackages = true;
-            #     users.agent = import ./home.nix;
-            #   };
-            # }
+            home-manager.nixosModules.home-manager
+            {
+              nixpkgs.config.allowUnfree = true;
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                users.agent = import ./home.nix;
+              };
+            }
 
             ./incus.nix
             ./hardware-configuration.nix
