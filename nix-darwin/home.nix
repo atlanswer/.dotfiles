@@ -81,7 +81,7 @@ in
     rar
     ### Proxy
     # mihomo
-    mieru
+    # mieru
   ];
 
   home.sessionVariables = {

@@ -1,2 +1,6 @@
 # Misc
 .DS_Store
+
+# Secrets
+nix-darwin/secrets.zsh
+

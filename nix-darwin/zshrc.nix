@@ -82,6 +82,11 @@ let
     # Use proxy by default
     setproxy
   '';
+  secrets = lib.mkOrder 1600 ''
+    if [[ -r "$HOME/.dotfiles/nix-darwin/secrets.zsh" ]]; then
+      source "$HOME/.dotfiles/nix-darwin/secrets.zsh"
+    fi
+  '';
 in
 lib.mkMerge [
   zshOpts
@@ -89,4 +94,5 @@ lib.mkMerge [
   # homebrew
   homebrewAppend
   customizations
+  secrets
 ]

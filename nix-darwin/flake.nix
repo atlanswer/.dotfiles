@@ -103,6 +103,7 @@
               "p7zip"
               "skopeo"
               "f3"
+              "gh"
               ### Proxy
               {
                 name = "mihomo";
@@ -114,20 +115,23 @@
             ];
             greedyCasks = true;
             casks = [
+              "rex-app"
               "zed"
               "zed-delta"
               "tailscale-app"
               "zen"
               "helium-browser"
+              "ladybird"
               "affinity"
               "orbstack"
               # "android-studio"
               "sf-symbols"
               "opencode-desktop"
-              "t3-code"
+              "t3-code@nightly"
               "codex"
               "chatgpt"
               "claude-code"
+              "antigravity-cli"
               "tidal"
               ### Toolchains
               "gcc-arm-embedded"
