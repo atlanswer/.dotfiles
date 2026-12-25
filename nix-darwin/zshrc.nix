@@ -5,11 +5,11 @@ let
     typeset -g fzf_default_completion=complete-word
   '';
   zimInit = lib.mkOrder 550 ''
-    ZDOTDIR=~/.config
-    ZIM_HOME=''${ZDOTDIR:-''${HOME}}/.zim
+    ZIM_HOME="$HOME/.config/.zim"
+    ZIM_CONFIG_FILE="$HOME/.config/.zimrc"
     # Install missing modules and update ''${ZIM_HOME}/init.zsh if missing or outdated.
-    if [[ ! ''${ZIM_HOME}/init.zsh -nt ''${ZIM_CONFIG_FILE:-''${ZDOTDIR:-''${HOME}}/.zimrc} ]]; then
-    source ${pkgs.zimfw}/zimfw.zsh init
+    if [[ ! ''${ZIM_HOME}/init.zsh -nt ''${ZIM_CONFIG_FILE} ]]; then
+      source ${pkgs.zimfw}/zimfw.zsh init
     fi
     # Initialize modules.
     source ''${ZIM_HOME}/init.zsh
@@ -17,43 +17,16 @@ let
       source ${pkgs.zimfw}/zimfw.zsh "$@"
     }
   '';
-  homebrew = lib.mkOrder 600 ''
-    if [[ -x /opt/homebrew/bin/brew ]]; then
-      # Use homebrew installed packages
-      eval "$(/opt/homebrew/bin/brew shellenv)"
-    fi
-  '';
-  homebrewAppend = lib.mkOrder 650 ''
-    if [[ -x /opt/homebrew/bin/brew ]]; then
-      export HOMEBREW_PREFIX="/opt/homebrew"
-      export HOMEBREW_CELLAR="/opt/homebrew/Cellar"
-      export HOMEBREW_REPOSITORY="/opt/homebrew"
-      # Keep Homebrew completions available, but low priority
-      fpath+=("/opt/homebrew/share/zsh/site-functions")
-      export FPATH
-      # Homebrew binaries are available
-      path+=(
-        /opt/homebrew/bin
-        /opt/homebrew/sbin
-      )
-      # Optional documentation paths, also low priority
-      export MANPATH="''${MANPATH:-}:/opt/homebrew/share/man"
-      export INFOPATH="''${INFOPATH:-}:/opt/homebrew/share/info"
-    fi
-  '';
   customizations = lib.mkOrder 1500 ''
-    # cargo
-    export PATH="$PATH:$HOME/.cargo/bin"
-    # zvm
-    export PATH="$PATH:$HOME/.local/share/zvm/bin"
-    # pnpm
-    export PATH="$PATH:$HOME/Library/pnpm/bin"
-    # bun
-    # export PATH="$PATH:$HOME/.bun/bin"
-    # uv
-    export PATH="$PATH:$HOME/.local/bin"
-    # orbstack
-    path+=($HOME/.orbstack/bin)
+    # User toolchains (deduplicated by typeset -U path)
+    # Optional: "$HOME/.bun/bin"
+    path+=(
+      "$HOME/.cargo/bin"
+      "$HOME/.local/share/zvm/bin"
+      "$HOME/Library/pnpm/bin"
+      "$HOME/.local/bin"
+      "$HOME/.orbstack/bin"
+    )
 
     function setproxy() {
       export GIT_SSH_COMMAND='ssh -o ProxyCommand="nc -x 127.0.0.1:1080 -X 5 %h %p"'
@@ -91,8 +64,6 @@ in
 lib.mkMerge [
   zshOpts
   zimInit
-  # homebrew
-  homebrewAppend
   customizations
   secrets
 ]

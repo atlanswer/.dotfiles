@@ -59,6 +59,7 @@
             git
             curl
             wget
+            tmux
           ];
           environment.variables = {
             EDITOR = "nvim";
@@ -68,7 +69,7 @@
 
           homebrew = {
             enable = true;
-            enableZshIntegration = true;
+            enableZshIntegration = false; # Handled in ~/.zshenv so Nix keeps higher PATH/fpath priority
             brews = [
               ### Dev
               "node" # homebrew version doesn't support Temporal: https://github.com/Homebrew/homebrew-core/pull/281707
@@ -107,7 +108,7 @@
               ### Proxy
               {
                 name = "mihomo";
-                postinstall = "ln -sfn /Users/atlanswer/.config/mihomo/config.yaml /opt/homebrew/etc/mihomo/config.yaml";
+                postinstall = "ln -sfn /Users/${username}/.config/mihomo/config.yaml /opt/homebrew/etc/mihomo/config.yaml";
                 restart_service = "changed";
               }
               "hysteria"
@@ -185,17 +186,16 @@
             };
           };
 
-          programs.tmux = {
+          programs.zsh = {
             enable = true;
-            enableFzf = true;
-            enableMouse = true;
-            enableSensible = true;
-            enableVim = true;
+            enableCompletion = true;
+            enableGlobalCompInit = false; # Let Zim's completion module run compinit once
+            enableBashCompletion = false;
+            promptInit = ""; # Managed by Starship
           };
 
-          programs.zsh.enable = true;
-
           users.users.${username} = {
+            home = "/Users/${username}";
             shell = pkgs.zsh;
             openssh.authorizedKeys.keys = [
               "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBj7491dQsMgG2O7QJHdA3DVTZm0u5X4O0zlKT9fI5A8 Striker"

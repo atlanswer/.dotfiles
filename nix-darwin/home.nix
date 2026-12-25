@@ -28,7 +28,7 @@ in
 {
   home = {
     username = "atlanswer";
-    homeDirectory = lib.mkForce /Users/atlanswer;
+    homeDirectory = "/Users/atlanswer";
   };
 
   home.packages = with pkgs; [
@@ -72,8 +72,6 @@ in
     # (mpv.override { youtubeSupport = false; })
     typst
     ### Core utils
-    curl
-    wget
     file
     tree
     gnumake
@@ -177,6 +175,24 @@ in
       clock24 = true;
       keyMode = "vi";
       mouse = true;
+      escapeTime = 0;
+      focusEvents = true;
+      terminal = "tmux-256color";
+      extraConfig = ''
+        set -g renumber-windows on
+
+        bind c new-window -c '#{pane_current_path}'
+        bind h select-pane -L
+        bind j select-pane -D
+        bind k select-pane -U
+        bind l select-pane -R
+        bind s split-window -v -c '#{pane_current_path}'
+        bind v split-window -h -c '#{pane_current_path}'
+
+        bind-key -T copy-mode-vi v send-keys -X begin-selection
+        bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "pbcopy"
+        bind-key -T copy-mode-vi p send-keys -X copy-pipe-and-cancel "tmux paste-buffer"
+      '';
     };
     zsh = {
       enable = true;
@@ -187,7 +203,20 @@ in
         append = true;
         expireDuplicatesFirst = true;
       };
-      envExtra = "setopt no_global_rcs";
+      envExtra = ''
+        if [[ -x /opt/homebrew/bin/brew ]]; then
+          typeset -U path fpath
+          path+=(/opt/homebrew/bin /opt/homebrew/sbin)
+          fpath+=(/opt/homebrew/share/zsh/site-functions)
+          if [[ -z "''${HOMEBREW_PREFIX:-}" ]]; then
+            export HOMEBREW_PREFIX="/opt/homebrew"
+            export HOMEBREW_CELLAR="/opt/homebrew/Cellar"
+            export HOMEBREW_REPOSITORY="/opt/homebrew"
+            export MANPATH="''${MANPATH:-}:/opt/homebrew/share/man"
+            export INFOPATH="''${INFOPATH:-}:/opt/homebrew/share/info"
+          fi
+        fi
+      '';
       initContent = import ./zshrc.nix { inherit lib pkgs; };
     };
     ripgrep = {
@@ -258,8 +287,6 @@ in
         color.ui = true;
         pull.rebase = false;
         pull.ff = "only";
-        fetch.rebase = false;
-        fetch.ff = "only";
         fetch.prune = true;
         push.autoSetupRemote = true;
       };
@@ -286,13 +313,19 @@ in
         watch-later-options = "start,vid,aid,sid";
       };
     };
+    ssh = {
+      enable = true;
+      enableDefaultConfig = false;
+      includes = [ "~/.orbstack/ssh/config" ];
+      settings."*" = {
+        AddKeysToAgent = "yes";
+        IgnoreUnknown = "UseKeychain";
+        UseKeychain = "yes";
+      };
+    };
     home-manager = {
       enable = true;
     };
-  };
-
-  services.ssh-agent = {
-    enable = true;
   };
 
   # services.skhd = {
