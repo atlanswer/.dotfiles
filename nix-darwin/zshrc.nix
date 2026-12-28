@@ -21,10 +21,10 @@ let
     # User toolchains (deduplicated by typeset -U path)
     # Optional: "$HOME/.bun/bin"
     path+=(
-      "$HOME/.cargo/bin"
+      "$HOME/.local/bin"
       "$HOME/.local/share/zvm/bin"
       "$HOME/Library/pnpm/bin"
-      "$HOME/.local/bin"
+      "$HOME/.cargo/bin"
       "$HOME/.orbstack/bin"
     )
 
